@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
+import './SpaceComponents.css';
 
 interface SpaceCardProps {
   children: React.ReactNode;
@@ -22,15 +23,16 @@ export const SpaceCard: React.FC<SpaceCardProps> = ({
   delay = 0,
   onClick
 }) => {
+  const cardClasses = [
+    'space-card',
+    hover ? 'hover' : '',
+    onClick ? 'clickable' : '',
+    className
+  ].filter(Boolean).join(' ');
+
   return (
     <motion.div
-      className={`
-        bg-space-navy/80 backdrop-blur-sm border border-purple/30 rounded-xl p-6 
-        transition-all duration-300 
-        ${hover ? 'hover:border-neon-green/50 hover:shadow-lg hover:shadow-purple/20 hover:-translate-y-1' : ''}
-        ${onClick ? 'cursor-pointer' : ''}
-        ${className}
-      `}
+      className={cardClasses}
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay }}
@@ -68,11 +70,17 @@ export const SpaceInput: React.FC<SpaceInputProps> = ({
   className = '',
   error
 }) => {
+  const inputClasses = [
+    'space-input',
+    error ? 'error' : '',
+    disabled ? 'disabled' : ''
+  ].filter(Boolean).join(' ');
+
   return (
-    <div className={`space-y-2 ${className}`}>
+    <div className={`space-input-container ${className}`}>
       {label && (
-        <label className="block text-sm font-medium text-star-white">
-          {label} {required && <span className="text-red-400">*</span>}
+        <label className={`space-input-label ${required ? 'required' : ''}`}>
+          {label}
         </label>
       )}
       <motion.input
@@ -82,15 +90,7 @@ export const SpaceInput: React.FC<SpaceInputProps> = ({
         onChange={onChange}
         required={required}
         disabled={disabled}
-        className={`
-          w-full px-4 py-3 rounded-lg 
-          bg-space-navy/50 border border-purple/30 
-          text-white placeholder-galaxy-gray 
-          focus:outline-none focus:border-neon-green focus:ring-2 focus:ring-neon-green/20 
-          transition-all duration-300 
-          disabled:opacity-50 disabled:cursor-not-allowed
-          ${error ? 'border-red-400 focus:border-red-400 focus:ring-red-400/20' : ''}
-        `}
+        className={inputClasses}
         whileFocus={{ scale: 1.02 }}
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0 }}
@@ -98,7 +98,7 @@ export const SpaceInput: React.FC<SpaceInputProps> = ({
       />
       {error && (
         <motion.p
-          className="text-red-400 text-sm"
+          className="space-input-error"
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.2 }}

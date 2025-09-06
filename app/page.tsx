@@ -18,6 +18,7 @@ import {
 import { SpaceButton } from '@/components/ui/SpaceButton';
 import { SpaceCard } from '@/components/ui/SpaceComponents';
 import { useAuth } from './layout';
+import './page.css';
 
 /**
  * Main landing page component with space-themed hero section and features
@@ -93,42 +94,42 @@ export default function HomePage() {
   ];
 
   return (
-    <div className="min-h-screen">
+    <div className="home-page">
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      <section className="hero-section">
         {/* Animated background elements */}
-        <div className="absolute inset-0">
+        <div className="hero-background">
           {/* Floating planets */}
           <motion.div
-            className="absolute top-20 left-10 w-16 h-16 bg-purple rounded-full opacity-20"
+            className="floating-planet floating-planet-1"
             animate={{ y: [0, -20, 0], rotate: 360 }}
             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
           />
           <motion.div
-            className="absolute bottom-32 right-20 w-12 h-12 bg-cosmic-yellow rounded-full opacity-30"
+            className="floating-planet floating-planet-2"
             animate={{ y: [0, 15, 0], x: [0, 10, 0] }}
             transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
           />
           <motion.div
-            className="absolute top-1/3 right-1/4 w-8 h-8 bg-neon-green rounded-full opacity-25"
+            className="floating-planet floating-planet-3"
             animate={{ y: [0, -10, 0], rotate: -360 }}
             transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
           />
         </div>
 
         <motion.div
-          className="relative z-10 text-center max-w-4xl mx-auto px-4"
+          className="hero-content"
           variants={containerVariants}
           initial="hidden"
           animate="visible"
         >
           {/* Main rocket animation */}
           <motion.div
-            className="mb-8"
+            className="rocket-container"
             variants={itemVariants}
           >
             <motion.div
-              className="inline-block text-8xl mb-4"
+              className="rocket-emoji"
               animate={{ 
                 y: [0, -10, 0],
                 rotate: [0, 5, -5, 0]
@@ -144,18 +145,18 @@ export default function HomePage() {
           </motion.div>
 
           <motion.h1
-            className="text-5xl md:text-7xl font-bold mb-6"
+            className="hero-title"
             variants={itemVariants}
           >
-            <span className="bg-gradient-to-r from-neon-green via-cosmic-yellow to-light-purple bg-clip-text text-transparent">
+            <span className="hero-title-gradient">
               Space STEM
             </span>
             <br />
-            <span className="text-star-white">Adventure!</span>
+            <span className="hero-title-white">Adventure!</span>
           </motion.h1>
 
           <motion.p
-            className="text-xl md:text-2xl text-galaxy-gray mb-8 max-w-2xl mx-auto"
+            className="hero-description"
             variants={itemVariants}
           >
             Blast off into learning with fun space-themed STEM activities 
@@ -163,27 +164,27 @@ export default function HomePage() {
           </motion.p>
 
           <motion.div
-            className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+            className="hero-buttons"
             variants={itemVariants}
           >
             {user ? (
               <Link href="/learn">
-                <SpaceButton size="lg" className="text-lg px-8 py-4">
-                  <BookOpen className="h-6 w-6 mr-2" />
+                <SpaceButton size="lg" className="text-lg px-10 py-5">
+                  <BookOpen className="h-6 w-6 mr-3" />
                   Continue Mission
                 </SpaceButton>
               </Link>
             ) : (
               <>
                 <Link href="/auth/login">
-                  <SpaceButton size="lg" className="text-lg px-8 py-4">
-                    <Rocket className="h-6 w-6 mr-2" />
+                  <SpaceButton size="lg" className="text-lg px-10 py-5">
+                    <Rocket className="h-6 w-6 mr-3" />
                     Start Learning
                   </SpaceButton>
                 </Link>
                 <Link href="/auth/login">
-                  <SpaceButton variant="secondary" size="lg" className="text-lg px-8 py-4">
-                    <GraduationCap className="h-6 w-6 mr-2" />
+                  <SpaceButton variant="secondary" size="lg" className="text-lg px-10 py-5">
+                    <GraduationCap className="h-6 w-6 mr-3" />
                     I'm a Teacher
                   </SpaceButton>
                 </Link>
@@ -193,11 +194,11 @@ export default function HomePage() {
         </motion.div>
 
         {/* Floating stars */}
-        <div className="absolute inset-0 pointer-events-none">
+        <div className="floating-stars">
           {[...Array(20)].map((_, i) => (
             <motion.div
               key={i}
-              className="absolute text-star-white"
+              className="star"
               style={{
                 left: `${Math.random() * 100}%`,
                 top: `${Math.random() * 100}%`,
@@ -219,27 +220,27 @@ export default function HomePage() {
       </section>
 
       {/* STEM Subjects Section */}
-      <section className="py-20 px-4 relative">
-        <div className="max-w-6xl mx-auto">
+      <section className="stem-section">
+        <div className="stem-container">
           <motion.div
-            className="text-center mb-16"
+            className="stem-header"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl md:text-5xl font-bold text-star-white mb-4">
+            <h2 className="stem-title">
               Explore the Universe of{' '}
-              <span className="bg-gradient-to-r from-neon-green to-cosmic-yellow bg-clip-text text-transparent">
+              <span className="stem-title-gradient">
                 STEM
               </span>
             </h2>
-            <p className="text-xl text-galaxy-gray max-w-2xl mx-auto">
+            <p className="stem-description">
               Discover science, technology, engineering, and math through exciting space adventures!
             </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="stem-grid">
             {stemSubjects.map((subject, index) => {
               const Icon = subject.icon;
               return (
@@ -250,14 +251,14 @@ export default function HomePage() {
                   transition={{ duration: 0.6, delay: index * 0.1 }}
                   viewport={{ once: true }}
                 >
-                  <SpaceCard className="text-center h-full">
-                    <div className={`inline-flex p-4 rounded-full bg-gradient-to-r ${subject.color} mb-4`}>
-                      <Icon className="h-8 w-8 text-white" />
+                  <SpaceCard className="stem-card">
+                    <div className={`stem-icon-container bg-gradient-to-r ${subject.color}`}>
+                      <Icon className="stem-icon" />
                     </div>
-                    <h3 className="text-xl font-bold text-star-white mb-2">
+                    <h3 className="stem-card-title">
                       {subject.title}
                     </h3>
-                    <p className="text-galaxy-gray">
+                    <p className="stem-card-description">
                       {subject.description}
                     </p>
                   </SpaceCard>
@@ -269,24 +270,27 @@ export default function HomePage() {
       </section>
 
       {/* Features Section */}
-      <section className="py-20 px-4">
-        <div className="max-w-6xl mx-auto">
+      <section className="features-section">
+        <div className="features-container">
           <motion.div
-            className="text-center mb-16"
+            className="features-header"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl md:text-5xl font-bold text-star-white mb-4">
+            <h2 className="features-title">
               Why Choose{' '}
-              <span className="bg-gradient-to-r from-purple to-neon-green bg-clip-text text-transparent">
+              <span className="features-title-gradient">
                 Space STEM?
               </span>
             </h2>
+            <p className="features-description">
+              Experience learning like never before with our innovative approach to STEM education
+            </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="features-grid">
             {features.map((feature, index) => {
               const Icon = feature.icon;
               return (
@@ -297,12 +301,12 @@ export default function HomePage() {
                   transition={{ duration: 0.6, delay: index * 0.2 }}
                   viewport={{ once: true }}
                 >
-                  <SpaceCard className="text-center">
-                    <Icon className="h-12 w-12 text-neon-green mx-auto mb-4" />
-                    <h3 className="text-xl font-bold text-star-white mb-2">
+                  <SpaceCard className="feature-card">
+                    <Icon className="feature-icon" />
+                    <h3 className="feature-title">
                       {feature.title}
                     </h3>
-                    <p className="text-galaxy-gray">
+                    <p className="feature-description">
                       {feature.description}
                     </p>
                   </SpaceCard>
@@ -314,33 +318,33 @@ export default function HomePage() {
       </section>
 
       {/* Call to Action */}
-      <section className="py-20 px-4">
-        <div className="max-w-4xl mx-auto text-center">
+      <section className="cta-section">
+        <div className="cta-container">
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <SpaceCard>
+            <SpaceCard className="cta-card">
               <div className="py-8">
                 <motion.div
-                  className="text-6xl mb-6"
+                  className="cta-emoji"
                   animate={{ rotate: 360 }}
                   transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
                 >
                   🌟
                 </motion.div>
-                <h2 className="text-3xl md:text-4xl font-bold text-star-white mb-4">
+                <h2 className="cta-title">
                   Ready for Your Space Mission?
                 </h2>
-                <p className="text-xl text-galaxy-gray mb-8">
+                <p className="cta-description">
                   Join thousands of young explorers learning STEM through space adventures!
                 </p>
                 {!user && (
                   <Link href="/auth/login">
-                    <SpaceButton size="lg" className="text-lg px-8 py-4">
-                      <Stars className="h-6 w-6 mr-2" />
+                    <SpaceButton size="lg" className="text-lg px-12 py-6">
+                      <Stars className="h-6 w-6 mr-3" />
                       Launch Your Journey
                     </SpaceButton>
                   </Link>
